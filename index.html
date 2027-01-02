@@ -380,7 +380,7 @@ body.sp{overflow:hidden}.sp #side{position:fixed;top:0;left:0;right:0;height:100
 .zus:has(.kkm)>div:last-child{display:contents}.zus:has(.kkm){column-gap:14px;margin:0}.zus:has(.kkm) .zuf .fig{width:58px}.zus .kkm{grid-column:1/-1;min-width:0}.einb .zus .kkm .bnd{margin-top:0}
 .hs{filter:none!important}.stg2.stg2{grid-template-columns:repeat(3,minmax(0,1fr))}.stf.B .stg2{grid-template-columns:repeat(4,minmax(0,1fr))}.stg2 small{gap:5px}.stg2 .hs{width:20px;height:19px}.stg2 .hm2{width:20px;height:22px}.stg2 .ho{width:28px;height:22px}.einb .stg2 .hs{width:25px;height:24px}.einb .stg2 .hm2{width:25px;height:28px}.einb .stg2 .ho{width:36px;height:28px}
 .bks .hs{width:34px;height:32px}.bks .hm2{width:34px;height:36px}.bks .ho{width:48px;height:38px}
-.hs{overflow:visible}.stg2 .hs.hs,.stg2 .hs.hs.hs{width:27px;height:27px;margin:-5px 0 0}.einb .stg2 .hs.hs{width:38px;height:38px;margin:-9px 0 -2px}.bks .hs.hs{width:58px;height:58px;margin-top:-8px}.hot .hs{width:auto}
+.hs{overflow:visible}.stg2 .hs.hs,.stg2 .hs.hs.hs{width:27px;height:27px;margin:-5px 0 0}.einb .stg2 .hs.hs{width:38px;height:38px;margin:-9px 0 -2px}.bks .hs.hs{width:58px;height:58px;margin-top:-8px}.hot{overflow:visible!important}
 </style><script>(()=>{var Ms=()=>{};/**
  * @license
  * Copyright 2017 Google LLC
@@ -2499,12 +2499,12 @@ const auf=()=>{if(PHONE||!AU.on)return;try{if(!AU.c){const A=self.AudioContext||
 const setTon=v=>{AU.on=v;$('bTon').textContent=v?'Ton an':'Ton aus';$('bTon').setAttribute('aria-pressed',v)};
 const lsnd=m=>{if(/ baut /.test(m)){const i=S.pl.findIndex(p=>m.startsWith(p.name+' baut '));if(i>=0)zl(i,'bau')}if(/ ersteigert /.test(m))snd('hammer');else if(/ kauft | verkauft /.test(m))snd('kasse');else if(/ baut |Schwarzbau/.test(m))snd('bau');else if(/Tierheim/.test(m)&&/muss|geht/.test(m))snd('knast');else if(/ spielt |zieht eine Handkarte/.test(m))snd('karte')};
 // ---- Große Momente: kurz Vollbild, das Spiel läuft darunter weiter
-const BM={q:[]},HOT='<svg viewBox="0 0 240 190" class="hot"><path d="M8 158h224v18H8z" fill="#86b32a"/><g id="hov"></g></svg>';
+const BM={q:[]},HOT='<svg viewBox="0 0 240 190" class="hot"><path d="M8 158h224v18H8z" fill="@B@"/><g id="hov"></g></svg>';
 function big(o){BM.q.push(o);if(!BM.on)next1()}
 function next1(){if(BM.q.length&&document.querySelector('.hkz')){BM.on=true;setTimeout(next1,150);return}const o=BM.q.shift();BM.on=!!o;if(!o)return;const e=document.createElement('div'),p=S.pl[o.p];e.className='big1 '+(o.c||'');o.c=='bad fang'||snd(o.c?.startsWith('bad')?'pleite':o.t=='Finale!'?'finale':'gross');e.setAttribute('role','status');if(p)e.style.setProperty('--o',COL[p.av]);e.innerHTML=`<div class="bgs"></div><div class="bgi">${p?fig(p):''}${o.x||''}</div><h2>${esc(o.t)}</h2><p>${kr(o.s||'')}</p>`;document.body.append(e);if(!o.c?.startsWith('bad'))party();setTimeout(()=>{e.classList.add('weg');setTimeout(()=>{e.remove();next1()},280)},(o.ms||2300)*(.5+TP()/2))}
 function moments(){if(S.setup||S.over)return BM.q.length=0;const n={h:{},g:{},s:{},f:!!S.finale};T.forEach(t=>{const o=S.own[t.i];if(o&&t.k=='N'&&o.l==4)n.h[t.i]=o.o});for(let g=0;g<8;g++){const l=T.filter(t=>t.k=='N'&&t.g==g),o=S.own[l[0].i]?.o;if(o!=null&&l.every(t=>S.own[t.i]?.o===o))n.g[g]=o}S.pl.forEach((p,i)=>{if(p.sab)n.s[i]=1});
 const v=BM.v;BM.v=n;if(BM.S!==S||!v){BM.S=S;return}for(const i in n.s)if(!v.s[i])big({p:+i,c:'bad',t:`${nm(+i)} ist pleite!`,s:'Aber nicht aus dem Spiel: Ab jetzt wird sabotiert.',ms:2800});
-for(const i in n.h)if(v.h[i]==null)big({p:n.h[i],t:'Eine Villa!',s:`${nm(n.h[i])} baut auf ${T[i].n}. Miete jetzt: ${rent(T[i])}`,x:HOT.replace('<g id="hov"></g>',bauH(T[i].g>>1,2,120,166,4.2,'var(--o)'))});for(const g in n.g)if(v.g[g]!==n.g[g])big({p:n.g[g],t:'Alle drei!',s:`${nm(n.g[g])} gehört jetzt die ganze Farbgruppe: ${T.filter(t=>t.k=='N'&&t.g==g).map(t=>t.n).join(', ')}`});
+for(const i in n.h)if(v.h[i]==null)big({p:n.h[i],t:'Eine Villa!',s:`${nm(n.h[i])} baut auf ${T[i].n}. Miete jetzt: ${rent(T[i])}`,x:HOT.replace('@B@',GC[T[i].g]).replace('<g id="hov"></g>',bauH(T[i].g>>1,2,120,166,3.9,'var(--o)'))});for(const g in n.g)if(v.g[g]!==n.g[g])big({p:n.g[g],t:'Alle drei!',s:`${nm(n.g[g])} gehört jetzt die ganze Farbgruppe: ${T.filter(t=>t.k=='N'&&t.g==g).map(t=>t.n).join(', ')}`});
 if(n.f&&!v.f)big({p:S.finale.by,t:'Finale!',s:'Noch drei Runden. Alles kostet doppelt.'})}
 let calm;const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
 const ANI=(e,k,o)=>calm||FAST()||!e?.animate?null:e.animate(k,o);
@@ -3073,7 +3073,7 @@ const b=x.b,z=b&&NET.qs.find(e=>e.id===b.id&&e.bid&&e.to.includes(i));if(z){cons
 push()}
 const post=(to,q,cb,x={})=>{const e={id:qid(),to,q,cb,got:{},...x};NET.qs.push(e);return e};
 const bytes=o=>new TextEncoder().encode(JSON.stringify(o)).length;
-const VER='80';
+const VER='81';
 function view(){const g=!S.setup,st={v:VER,d:S.dice,wf:[WF.s,WF.a],pz:paused?1:0,rn:S.rn||0,sc:S.setup?'lobby':S.over?'end':'game',t:S.turn,r:S.round,fi:fin()?S.finale.left:0,s:(g?S.pl:SU.pl).map((p,i)=>({n:p.name,a:p.av,u:p.ph||'',o:p.off?1:0,l:phOf(i)?1:0,...(g?{c:p.cash,w:p.sab?0:worth(i),f:p.sab?'Saboteur':p.jail?'Im Tierheim':T[p.pos]?.f}:{}),...(g&&phOf(i)?{h:(p.hand||[]).join(),g:EB()>3?(z=>z&&[z.n,z.x])(goalOf(i)):0,e:EB()}:{})})),q:NET.qs.map(e=>({id:e.id,to:e.to.filter(i=>i<0||phOf(i)),...e.q})).filter(e=>e.to.length)};
 const MX=FB?5200:3700;if(g)st.bd=bdFunk();if(bytes(st)>MX&&st.bd)st.bd.n={};if(bytes(st)>MX)delete st.bd;if(bytes(st)>MX)st.q.forEach(e=>{e.o=e.o?.map(o=>Array.isArray(o)?[o[0],'',o[2],...(o[3]?[o[3]]:[])]:o)});if(bytes(st)>MX)st.q.forEach(e=>{e.tx=String(e.tx||'').slice(0,150)});if(bytes(st)>MX)st.s.forEach(x=>{if(x.g)x.g=[x.g[0],'']});if(bytes(st)>MX)delete st.bd;return st}
 function push(){if(!NET.t||NET.tm||FAST())return;NET.tm=setTimeout(()=>{NET.tm=0;if(!NET.t||!S||PHONE)return;const st=view(),j=JSON.stringify(st);if(j===NET.last)return;NET.last=j;NET.t.pub({role:'tv',at:NET.at,st})},40)}
