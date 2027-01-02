@@ -3130,7 +3130,7 @@ stadion:['#2fbf5b','<ellipse cx="24" cy="30" rx="22" ry="14" fill="#b9a7d6"/><el
 krise:['#ff2f4d','<path d="M4 44V26h9v18zM16 44V19h9v25zM28 44V31h9v13z" fill="#fff"/><path d="M3 9l13 9 8-6 14 14" fill="none" stroke="#b80a23" stroke-width="8"/><path d="M3 9l13 9 8-6 14 14" fill="none" stroke="#ff2f4d" stroke-width="4"/><path d="M45 32l-13-3 9-9z" fill="#ff2f4d"/>'],
 bau:['#ff9d1a','<path d="M19 4h10l10 34H9z" fill="#ff7a1a"/><path d="M16.500 13h15l2.500 8H14zM12 29h24l2 7H10z" fill="#fff"/><path d="M3 37h42v7H3z" fill="#3a2168"/>'],
 wahl:['#ff6fae','<path d="M5 22h38v22H5z" fill="#7c3ae0"/><path d="M2 17h44v7H2z" fill="#9c6bf0"/><path d="M15 20h18" stroke-width="4"/><path d="M16 3h16v16H16z" fill="#fff"/><path d="M19.500 10l3.500 3.500 6-7" fill="none" stroke="#2fbf5b" stroke-width="3.600"/>'],
-streik:['#a13cf0','<path d="M6 18h10L38 5v36L16 29H6z" fill="#ff2f6d"/><path d="M10 29h8l3 14h-8z" fill="#ffd500"/><path d="M42 16q4 7 0 14" fill="none" stroke-width="4"/>']};
+streik:['#a13cf0','<path d="M10 29h8l3 14h-8z" fill="#ffd500"/><path d="M6 18h10L38 5v36L16 29H6z" fill="#ff2f6d"/><path d="M42 16q4 7 0 14" fill="none" stroke-width="4"/>']};
 const EB=()=>!S?.sf||S.finale?4:Math.min(4,S.round);
 // ein Bild mit nummerierten, kurzen Sätzen
 const schritte=l=>`<div class="srt">${l.map(([k,t],i)=>`<div><b>${i+1}</b>${k?`<span>${jib(k)}</span>`:''}<p>${kr(t)}</p></div>`).join('')}</div>`;
@@ -3260,7 +3260,7 @@ const b=x.b,z=b&&NET.qs.find(e=>e.id===b.id&&e.bid&&e.to.includes(i));if(z){cons
 push()}
 const post=(to,q,cb,x={})=>{const e={id:qid(),to,q,cb,got:{},...x};NET.qs.push(e);return e};
 const bytes=o=>new TextEncoder().encode(JSON.stringify(o)).length;
-const VER='97';
+const VER='98';
 function view(){const g=!S.setup,st={v:VER,d:S.dice,wf:[WF.s,WF.a],pz:paused?1:0,rn:S.rn||0,sc:S.setup?'lobby':S.over?'end':'game',t:S.turn,r:S.round,fi:fin()?S.finale.left:0,s:(g?S.pl:SU.pl).map((p,i)=>({n:p.name,a:p.av,u:p.ph||'',o:p.off?1:0,l:phOf(i)?1:0,...(g?{c:p.cash,w:p.sab?0:worth(i),f:p.sab?'Saboteur':p.jail?'Im Tierheim':T[p.pos]?.f}:{}),...(g&&phOf(i)?{h:(p.hand||[]).join(),g:EB()>3?(z=>z&&[z.n,z.x])(goalOf(i)):0,e:EB()}:{})})),q:NET.qs.map(e=>({id:e.id,to:e.to.filter(i=>i<0||phOf(i)),...e.q})).filter(e=>e.to.length)};
 const MX=FB?5200:3700;if(g)st.bd=bdFunk();if(bytes(st)>MX&&st.bd)st.bd.n={};if(bytes(st)>MX)delete st.bd;if(bytes(st)>MX)st.q.forEach(e=>{e.o=e.o?.map(o=>Array.isArray(o)?[o[0],'',o[2],...(o[3]?[o[3]]:[])]:o)});if(bytes(st)>MX)st.q.forEach(e=>{e.tx=String(e.tx||'').slice(0,150)});if(bytes(st)>MX)st.s.forEach(x=>{if(x.g)x.g=[x.g[0],'']});if(bytes(st)>MX)delete st.bd;return st}
 function push(){if(!NET.t||NET.tm||FAST())return;NET.tm=setTimeout(()=>{NET.tm=0;if(!NET.t||!S||PHONE)return;const st=view(),j=JSON.stringify(st);if(j===NET.last)return;NET.last=j;NET.t.pub({role:'tv',at:NET.at,st})},40)}
